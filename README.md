@@ -16,6 +16,17 @@
 
 </div>
 
+<p align="center">
+  <a href="docs/screenshots/browse.png"><img src="docs/screenshots/browse.png" alt="浅色界面按关键词检索环境音，对比波形、时长和标签" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/library.png"><img src="docs/screenshots/library.png" alt="深色紧凑视图中的素材目录与搜索结果" width="49%"></a>
+  <a href="docs/screenshots/playback-tags.png"><img src="docs/screenshots/playback-tags.png" alt="试听时编辑素材标签" width="49%"></a>
+</p>
+
+<p align="center"><em>使用示例素材库演示关键词检索、波形浏览和标签编辑。点击图片可查看原图。</em></p>
+
 ## 项目简介
 
 剪一段雨夜追逐戏时，你可能要在几个素材盘里找雨声、脚步声和关门声。声库把这些目录放进同一个本地索引。你可以按文件名、标签或所在目录查找，在结果列表里直接试听，保留原来的文件夹结构。
@@ -54,9 +65,11 @@
 
 在 Windows x64 上安装 Rust MSVC 工具链和 Visual Studio C++ Build Tools，并勾选 Windows SDK。项目曾用 Rust 1.97.1 验证构建。
 
-在仓库根目录打开 PowerShell。首次使用可将当前目录设为工作目录，已有素材库时请改用保存原配置的目录。
+在 PowerShell 中克隆项目并构建。首次使用可将仓库根目录设为工作目录，已有素材库时请改用保存原配置的目录。
 
 ~~~powershell
+git clone https://github.com/ChangQing521/yinxiaoguanli.git
+Set-Location yinxiaoguanli
 $env:SOUND_LIBRARY_WORKSPACE_DIR = (Get-Location).Path
 New-Item -ItemType Directory -Force .sound-library-data | Out-Null
 cargo build --locked -p sound-library-native --release
